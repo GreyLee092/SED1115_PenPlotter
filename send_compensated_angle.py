@@ -85,7 +85,7 @@ def main(x_pos, y_pos):
                                                     "Shoulder_Servo_Recalibrated_Values.csv")
         #calls function to read csv getting calibration values for the elbow servo
         top_bound, top_value, bot_bound, bot_value = bound_searcher(elbow_angle,
-                                                "Elbow_Servo_Recalibrated_Values.csv")
+                                                    "Elbow_Servo_Recalibrated_Values2.csv")
         #runs interpolation function for shoulder angle then translates shoulder servo
         #only if interpolation values are found
         if None not in [hi_bound, hi_value, lo_bound, lo_value, top_bound, top_value, bot_bound, bot_value]:

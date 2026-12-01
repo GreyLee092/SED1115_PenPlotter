@@ -66,7 +66,7 @@ while True:
     #if iterable is modulus 2, it can turn on
     if n % 2 == 0:
         #lower wrist servo to 30˚
-        servo_W.duty_u16(translate(30))
+        servo_W.duty_u16(translate(40))
     else:
         #raise wrist servo to 12.5˚, prevents stalling
         servo_W.duty_u16(translate(12.5))
