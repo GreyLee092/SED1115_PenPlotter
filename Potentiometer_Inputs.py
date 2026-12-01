@@ -72,15 +72,18 @@ while True:
         servo_W.duty_u16(translate(12.5))
     #if X and Y is under their respective bands
     if value_X <= X_lo_band and value_Y <= Y_lo_band:
+        #prints coordinate positions according to potentiometer input
+        print(f"X dial pos={value_X} Y dial pos={value_Y}")
         #runs inverse kinematics
-        print(value_X, value_Y)
         shoulder_mov, elbow_mov = main(value_X, value_Y)
-        if shoulder_mov and elbow_mov is None:
-            continue
-        elif 10.0 <= shoulder_mov <= 140.0 and 20.0 <= elbow_mov <= 170.0:
+        #if shoulder angles are within servo bounds, servos move to position
+        if shoulder_mov is not None and elbow_mov is not None:
             servo_S.duty_u16(shoulder_mov)
             servo_E.duty_u16(elbow_mov)
-    #saves previous values for next loop
+        #otherwise prints error statement
+        else:
+            print("Arm angle(s) out of servo range")
+    #saves previous values for next loop's lowpass
     value_X_previous = value_X
     value_Y_previous = value_Y
 

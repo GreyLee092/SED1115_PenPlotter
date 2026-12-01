@@ -4,19 +4,19 @@ import math
 
 #function for getting shoulder calibration interpolation bounds
 def bound_searcher(inter, file):
+    #creates dictionary to reference
     tuned_values = {}
-    #is the upper bound of interpolated value, rounded to next 10th
+    #print(inter, type(inter))
+    #is the upper bound of interpolated value, rounded up to next 10th
     hi = math.ceil(float(inter) / 10) * 10
-    #lower bound of interpolated value, rounded to previous 10th
+    #lower bound of interpolated value, rounded down to previous 10th
     lo = math.floor(float(inter) / 10) * 10
-    #print for debugging
-    print(hi, lo)
-    #gets shoulder calibration values
-    #creates dataframe from file
-    #will change file path before upload
+    #opens calibration value file
     with open(file) as csvfile:
         reader = csvfile
+        #skips first row
         next(reader)
+        #copies values into dictionary
         for row in reader:
             line = row.strip().split(',')
             tuned_values[line[0]] = float(line[1])
@@ -24,11 +24,12 @@ def bound_searcher(inter, file):
     hi_bound = tuned_values.get(str(hi))
     #returns value for the low bound
     lo_bound = tuned_values.get(str(lo))
-    #returns elbow bounds and their values
+    #returns value and calibrated value to be interpolated
     return hi_bound, hi, lo_bound, lo
 
 
-#for coding / debugging
+
+"""#for coding / debugging
 #inputs would be from calculations block
 user_input1 = input("Enter angle number for shoulder: ")
 #calls shoulder calibration function
@@ -44,4 +45,4 @@ hi_E, hi_valE, lo_E, lo_valE = bound_searcher(user_input2,
 print(f"Shoulder hi bound:{hi_valS} = {hi_S}", type(hi_S))
 print(f"Shoulder lo bound:{lo_valS} = {lo_S}", type(lo_S))
 print(f"Elbow hi bound:{hi_valE} = {hi_E}", type(hi_E))
-print(f"Elbow lo bound:{lo_valE} = {lo_E}", type(lo_E))
+print(f"Elbow lo bound:{lo_valE} = {lo_E}", type(lo_E))"""
